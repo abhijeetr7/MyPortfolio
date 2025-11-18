@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Abhijeet R. Sitafale — Portfolio</title>
+  <meta name="description" content="Abhijeet Sitafale | Java Full Stack Developer — Angular, Spring Boot, MariaDB" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    :root{
+      --bg: #ffffff;
+      --muted: #6b7280;
+      --accent: #0b63ff;
+      --card: #f8fafc;
+      --glass: rgba(11,99,255,0.06);
+      --soft: #f1f5f9;
+      --radius: 12px;
+      --maxw: 1100px;
+      --shadow: 0 6px 20px rgba(16,24,40,0.08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:#0f172a; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.5; padding:32px 20px; display:flex; justify-content:center;
+    }
+    .wrap{width:100%; max-width:var(--maxw);}
+
+    /* Header / Nav */
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px}
+    .brand{display:flex; align-items:center; gap:14px}
+    .avatar{width:66px; height:66px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#00b7ff); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:20px; box-shadow:var(--shadow)}
+    .name-block{line-height:1}
+    .name-block h1{margin:0;font-size:18px}
+    .name-block p{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex; gap:12px; align-items:center}
+    .btn{background:transparent; border:1px solid transparent; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600}
+    .btn-ghost{color:var(--muted)}
+    .btn-primary{background:var(--accent); color:white; border-radius:10px; box-shadow:0 6px 18px rgba(11,99,255,0.14)}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 360px; gap:28px; align-items:center; margin-bottom:28px}
+    .card{background:var(--card); padding:26px; border-radius:var(--radius); box-shadow:var(--shadow)}
+    .intro h2{margin:0 0 8px 0; font-size:28px}
+    .intro p{margin:0;color:var(--muted)}
+    .cta{margin-top:18px; display:flex; gap:10px}
+    .socials{display:flex; gap:10px; margin-top:18px}
+    .chip{background:var(--soft); padding:6px 10px; border-radius:999px; font-size:13px}
+
+    /* Projects grid */
+    .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+    .project{padding:18px; border-radius:12px; background:linear-gradient(180deg, #fff, var(--glass)); border:1px solid rgba(11,99,255,0.06)}
+    .project h3{margin:0 0 8px 0}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .tags{margin-top:10px; display:flex; gap:8px; flex-wrap:wrap}
+    .tag{background:#eef2ff; padding:6px 8px; border-radius:8px; font-size:13px; color:#0b63ff}
+
+    /* Skills */
+    .skills{display:flex; gap:10px; flex-wrap:wrap}
+    .skill-pill{background:var(--glass); padding:8px 12px; border-radius:999px; font-weight:600}
+
+    /* Experience / Education */
+    .timeline{display:flex; flex-direction:column; gap:12px}
+    .time-item{display:flex; gap:14px;}
+    .time-item .meta{min-width:140px;color:var(--muted);font-size:13px}
+
+    /* Contact */
+    .contact{display:flex; gap:16px; align-items:center}
+    .contact a{color:var(--accent); text-decoration:none; font-weight:600}
+
+    footer{margin-top:30px; color:var(--muted); font-size:13px; text-align:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column; align-items:flex-start; gap:12px}
+      body{padding:20px}
+    }
+
+    /* tiny animations */
+    .fade-up{transform:translateY(8px); opacity:0; transition:all .45s cubic-bezier(.2,.9,.2,1)}
+    .fade-up.show{transform:none; opacity:1}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar">AR</div>
+        <div class="name-block">
+          <h1>Abhijeet R. Sitafale</h1>
+          <p>Java Full Stack Developer — Angular · React · NodeJS · Spring Boot · MariaDB · AWS </p>
+        </div>
+      </div>
+      <nav>
+        <button class="btn btn-ghost" onclick="scrollToSection('projects')">Projects</button>
+        <button class="btn btn-ghost" onclick="scrollToSection('experience')">Experience</button>
+        <a class="btn btn-primary" href="webresume_updated.pdf" download>Download Resume</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card intro fade-up">
+          <h2>Hi, I’m Abhijeet. I build enterprise web apps.</h2>
+          <p>
+            I’m a Full-Stack Web Developer specialized in Angular, TypeScript, Spring Boot, React, NodeJS, MariaDB and SQL. I build clean, maintainable systems for manufacturing, pharma, CRM and lab automation.
+          </p>
+
+          <div class="cta">
+            <button class="btn btn-primary" onclick="scrollToSection('projects')">See projects</button>
+            <a class="btn btn-ghost" href="mailto:abhijeetrs877@gmail.com">Say Hello</a>
+          </div>
+
+          <div class="socials">
+            <span class="chip">Pune, India</span>
+            <span class="chip">Available for hire</span>
+          </div>
+
+          <div style="margin-top:16px">
+            <strong>Current:</strong> Full-Stack Web Developer — Raviesha Tech Pune
+          </div>
+        </div>
+
+        <aside class="card fade-up" style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <h3 style="margin:0 0 6px 0">Skills</h3>
+            <div class="skills">
+              <div class="skill-pill">Angular</div>
+              <div class="skill-pill">TypeScript</div>
+              <div class="skill-pill">React</div>
+              <div class="skill-pill">NodeJS</div>
+              <div class="skill-pill">Java</div>
+              <div class="skill-pill">Spring Boot</div>
+              <div class="skill-pill">MariaDB / SQL</div>
+              <div class="skill-pill">AWS</div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 6px 0">Contact</h3>
+            <div class="contact">
+              <div>
+                <div style="font-weight:700">Email</div>
+                <a href="mailto:abhijeetrs877@gmail.com">abhijeetrs877@gmail.com</a>
+                <div style="margin-top:6px">+91 70287 48777</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects" style="margin-top:22px">
+        <h2 style="margin-bottom:12px">Selected Projects</h2>
+        <div class="grid">
+
+          <article class="project fade-up">
+            <h3>TSEPL — Trimurti Steel Automation</h3>
+            <p>JSON-driven auto-page generation to eliminate manual HTML work. Centralized validation service to reduce redundancy and improve maintainability.</p>
+            <div class="tags">
+              <span class="tag">Angular</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Spring Boot</span>
+            </div>
+          </article>
+
+          <article class="project fade-up">
+            <h3>Bio-Prime — Lab Sample Tracking</h3>
+            <p>End-to-end sample tracking system for laboratories — streamlines collection, testing workflows and clarifies BMR feature requirements.</p>
+            <div class="tags"><span class="tag">Angular</span><span class="tag">Lab Automation</span></div>
+          </article>
+
+          <article class="project fade-up">
+            <h3>BMS — Business Management System</h3>
+            <p>Centralized application for inventory, production tracking, QA and dashboards — improved operational efficiency for manufacturing.</p>
+            <div class="tags"><span class="tag">Enterprise</span><span class="tag">Reporting</span></div>
+          </article>
+
+          <article class="project fade-up">
+            <h3>Live CRM</h3>
+            <p>Modern CRM built with Angular + Spring Boot microservices. Modules include Sales, Service, Installation, Marketing & Inventory. Deployed on AWS Lightsail.</p>
+            <div class="tags"><span class="tag">CRM</span><span class="tag">AWS</span></div>
+          </article>
+
+          <article class="project fade-up">
+            <h3>Pharma Relationware</h3>
+            <p>Automated pharma order-booking & fulfillment with rule-based engine for drug schedules and credit validation.</p>
+            <div class="tags"><span class="tag">Pharma</span><span class="tag">Logistics</span></div>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="experience" style="margin-top:26px">
+        <h2 style="margin-bottom:12px">Experience & Education</h2>
+        <div class="card timeline">
+
+          <div class="time-item fade-up">
+            <div class="meta">Jan 2023 — Present</div>
+            <div>
+              <strong>Full-Stack Web Developer</strong> — Ravish Systems / Raviesha Tech LLP
+              <div style="color:var(--muted); margin-top:6px">Angular, Spring Boot, MariaDB, AWS — building enterprise apps for manufacturing, pharma, and CRM.</div>
+              <ul style="margin:8px 0 0 18px; color:var(--muted); font-size:14px; line-height:1.4">
+                <li><strong>Nov 2024 — May 2025:</strong> TSEPL — JSON-driven auto-page generator & centralized validation</li>
+                <li><strong>Oct 2023 — Nov 2024:</strong> Bio-Prime — Lab sample tracking & workflow automation</li>
+                <li><strong>Mar 2023 — Oct 2023:</strong> BMS — Inventory, production, QA & dashboard automation</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="time-item fade-up">
+            <div class="meta">Education</div>
+            <div>
+              <strong>B.Tech — Mechanical Engineering</strong>
+              <div style="color:var(--muted); margin-top:6px">STES Sinhgad Institute of Technology & Science — CGPA: 7.6</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:26px">
+        <h2>Contact</h2>
+        <div class="card" style="display:flex;flex-direction:column;gap:12px">
+          <p style="margin:0">Email: <a href="mailto:abhijeetrs877@gmail.com">abhijeetrs877@gmail.com</a> · Phone: +91 70287 48777</p>
+          <p style="margin:0">Location: Pune, India</p>
+
+          <form id="contactForm" onsubmit="handleSubmit(event)" style="display:flex;flex-direction:column;gap:8px">
+            <input id="name" required placeholder="Your name" style="padding:10px;border-radius:8px;border:1px solid #e6eefc" />
+            <input id="email" type="email" required placeholder="Your email" style="padding:10px;border-radius:8px;border:1px solid #e6eefc" />
+            <textarea id="message" required rows="4" placeholder="Message" style="padding:10px;border-radius:8px;border:1px solid #e6eefc"></textarea>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button type="submit" class="btn btn-primary">Send message</button>
+            </div>
+          </form>
+          <p id="formStatus" style="color:var(--muted);margin:0;font-size:13px"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Built by Abhijeet — Java Fullstack Developer · © <span id="year"></span>
+    </footer>
+  </div>
+
+  <script>
+    // small helpers
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return window.scrollTo({top:0,behavior:'smooth'});
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // contact form (local simulation)
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+      if(!name||!email||!message){ status.textContent='Please fill all fields.'; return; }
+      // Simulate submission — replace with your real endpoint or email service
+      status.textContent = 'Sending...';
+      setTimeout(()=>{
+        status.textContent = 'Thanks — your message has been recorded (demo).';
+        document.getElementById('contactForm').reset();
+      },900);
+    }
+
+    // tiny on-scroll reveal
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show'); })
+    },{threshold:0.08});
+    document.querySelectorAll('.fade-up').forEach(n=>obs.observe(n));
+
+    // set year and fallback resume link check
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // NOTES for you:
+    // 1) The resume download link points to `webresume_updated.pdf` in the same folder. Replace that filename with your actual PDF when hosting.
+    // 2) To host: drop this file and your resume PDF on any static host (GitHub Pages, Netlify) or open locally in the browser.
+  </script>
+</body>
+</html>
